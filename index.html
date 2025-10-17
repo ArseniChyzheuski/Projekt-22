@@ -1,0 +1,125 @@
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Formularz z atrybutami</title>
+  <style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        padding: 20px;
+        align-items: center;
+        justify-content: center;
+        display: flex;
+        flex-direction: column;
+        background-image: url('https://www.gurupodrozy.pl/wp-content/uploads/2019/07/Amsterdam-centrum.jpg');
+    }
+
+    h1 {
+        color: #64418b;
+        margin: 20px;
+        text-align: center;
+    }
+
+    form {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        max-width: 400px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+        display: block;
+        margin-bottom: 15px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"] {
+        width: 100%;
+        padding: 8px;
+        box-sizing: border-box;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+        margin-right: 5px;
+    }
+
+    input[disabled] {
+        background-color: #e0e0e0;
+    }
+
+    input[readonly] {
+        background-color: #f9f9f9;
+    }
+
+    input[type="submit"] {
+        background-color: #4CAF50;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <h1>Strona rejesracji mieszkanców miasta</h1>
+
+  <form>
+    <label>
+      Pole wyłączone:
+      <input type="text" value="Prosze o podaniu prawdziwej informacji o sobie" disabled>
+    </label><br><br>
+    <label>
+      Tylko do odczytu:
+      <input type="text" value="Strona stworzona przez Arseni Chyzheuski" readonly>
+    </label><br><br>
+    <label>
+      Wiek (18-99):
+      <input type="number" name="age" min="18" max="99" step="1" required>
+    </label><br><br>
+    <label>
+      Imię (max 10 znaków):
+      <input type="text" name="firstName" maxlength="10" size="15" required>
+    </label><br><br>
+    <label>
+      Kod pocztowy (format: 00-000):
+      <input type="text" name="zip" pattern="[0-9]{2}-[0-9]{3}" required>
+    </label><br><br>
+    <label>
+      Email:
+      <input type="email" name="email" required>
+    </label><br><br>
+    <label>Kraj:</label>
+    <Select name="country" required>
+      <option value="">--Wybierz kraj--</option>
+      <option>Polska</option>
+      <option>Białoruś</option>
+      <option>Włochy</option>\
+      <option>Francja</option>
+    </Select><br><br>    
+    <label>
+      <input type="radio" name="gender" value="male" checked>
+      Mężczyzna
+    </label>
+    <label>
+      <input type="radio" name="gender" value="female">
+      Kobieta
+    </label><br>
+    <label>
+      <input type="checkbox" name="newsletter" checked>
+      Zapisz mnie do newslettera
+    </label><br><br>
+        <button type="submit">Wyślij</button>
+        <button type="reset">Resetuj</button>
+  </form>
+</body>
+</html>
